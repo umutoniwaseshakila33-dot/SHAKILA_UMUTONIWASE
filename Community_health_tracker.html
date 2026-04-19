@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Health & Resource Tracker | District Health Connect</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        .social-feed {
+            max-height: 500px;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        
+        .tweet-item, .fb-post {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 20px;
+            }
+            .section-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-hospital-user me-2"></i>District Health Connect
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#report">Report Issue</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#resources">Resources</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#social">Community Feed</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container" id="home">
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="display-4 fw-bold" style="color: #1e3c72;">
+                    <i class="fas fa-heartbeat text-danger me-2"></i>Community Health Tracker
+                </h1>
+                <p class="lead mt-3">Real-time health monitoring and resource coordination for <strong>Kamuli District, Uganda</strong></p>
+                <p>Empowering local communities with instant reporting, resource tracking, and real-time updates through social media integration.</p>
+                <div class="mt-4">
+                    <a href="#report" class="btn btn-primary me-2"><i class="fas fa-edit me-2"></i>Report Now</a>
+                    <a href="#social" class="btn btn-outline-primary"><i class="fab fa-twitter me-2"></i>Live Updates</a>
+                </div>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="https://via.placeholder.com/400x300/667eea/ffffff?text=Community+Health" alt="Community Health" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Section -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <i class="fas fa-ambulance"></i>
+                <h3>12</h3>
+                <p>Active Health Centers</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>5,234</h3>
+                <p>Community Members</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <i class="fas fa-flag-checkered"></i>
+                <h3>48</h3>
+                <p>Issues Resolved</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>23</h3>
+                <p>Active Volunteers</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Form Section -->
+    <div class="section-card" id="report">
+        <h2 class="mb-4"><i class="fas fa-edit text-primary me-2"></i>Report a Health or Resource Issue</h2>
+        <p class="text-muted mb-4">Fill out the form below to report health concerns or resource needs in your community.</p>
+        
+        <form id="healthReportForm">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="fullName" class="form-label">Full Name *</label>
+                    <input type="text" class="form-control" id="fullName" name="fullName" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label for="contactNumber" class="form-label">Contact Number *</label>
+                    <input type="tel" class="form-control" id="contactNumber" name="contactNumber" required>
+                    <div class="error-message" id="contactError"></div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="district" class="form-label">District/Sector *</label>
+                    <select class="form-select" id="district" name="district" required>
+                        <option value="">Select District</option>
+                        <option value="Kamuli Central">Kamuli Central</option>
+                        <option value="Buyende">Buyende</option>
+                        <option value="Kaliro">Kaliro</option>
+                        <option value="Namutumba">Namutumba</option>
+                        <option value="Luuka">Luuka</option>
+                    </select>
+                    <div class="error-message" id="districtError"></div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label for="issueType" class="form-label">Issue Type *</label>
+                    <select class="form-select" id="issueType" name="issueType" required>
+                        <option value="">Select Issue Type</option>
+                        <option value="Health Symptom">Health Symptom</option>
+                        <option value="Medical Emergency">Medical Emergency</option>
+                        <option value="Resource Shortage">Resource Shortage</option>
+                        <option value="Sanitation Issue">Sanitation Issue</option>
+                        <option value="Vaccination Request">Vaccination Request</option>
+                    </select>
+                    <div class="error-message" id="issueTypeError"></div>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Description of Issue *</label>
+                <textarea class="form-control" id="description" rows="4" required placeholder="Please provide detailed information about the issue..."></textarea>
+                <div class="error-message" id="descriptionError"></div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="affectedPeople" class="form-label">Number of Affected People *</label>
+                    <input type="number" class="form-control" id="affectedPeople" min="1" max="10000" required>
+                    <div class="error-message" id="affectedError"></div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <label for="urgency" class="form-label">Urgency Level *</label>
+                    <select class="form-select" id="urgency" required>
+                        <option value="">Select Urgency</option>
+                        <option value="Low">Low - Can wait 48+ hours</option>
+                        <option value="Medium">Medium - Needs attention within 24 hours</option>
+                        <option value="High">High - Needs attention within 6 hours</option>
+                        <option value="Critical">Critical - Immediate emergency</option>
+                    </select>
+                    <div class="error-message" id="urgencyError"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-2"></i>Submit Report
+            </button>
+            <button type="reset" class="btn btn-secondary ms-2">
+                <i class="fas fa-undo me-2"></i>Clear Form
+            </button>
+            
+            <div id="formSuccess" class="success-message">
+                <i class="fas fa-check-circle me-2"></i>Thank you! Your report has been submitted successfully. A health officer will contact you soon.
+            </div>
+        </form>
+    </div>
+    
+    <!-- Available Resources -->
+    <div class="section-card" id="resources">
+        <h2 class="mb-4"><i class="fas fa-boxes text-primary me-2"></i>Available Health Resources</h2>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Resource Type</th>
+                        <th>Available Quantity</th>
+                        <th>Location</th>
+                        <th>Contact</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Medical Kits</td>
+                        <td>245 units</td>
+                        <td>Kamuli Central Hospital</td>
+                        <td>+256 123 456 789</td>
+                        <td><span class="badge bg-success">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Vaccine Doses</td>
+                        <td>1,200 doses</td>
+                        <td>Buyende Health Center</td>
+                        <td>+256 123 456 790</td>
+                        <td><span class="badge bg-success">Available</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mosquito Nets</td>
+                        <td>500 units</td>
+                        <td>Kaliro Dispensary</td>
+                        <td>+256 123 456 791</td>
+                        <td><span class="badge bg-warning">Limited</span></td>
+                    </tr>
+                    <tr>
+                        <td>Ambulance Services</td>
+                        <td>3 vehicles</td>
+                        <td>District HQ</td>
+                        <td>+256 123 456 792</td>
+                        <td><span class="badge bg-success">Available</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Social Media Feeds -->
+    <div class="section-card" id="social">
+        <h2 class="mb-4"><i class="fab fa-twitter text-primary me-2"></i>Community Updates & Social Feed</h2>
+        <p class="text-muted mb-4">Real-time updates from our official social media channels</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h4><i class="fab fa-twitter text-info me-2"></i>Twitter Feed</h4>
+                <div id="twitterFeed" class="social-feed">
+                    <!-- Simulated Twitter Feed -->
+                    <div class="tweet-item">
+                        <strong><i class="fab fa-twitter text-info"></i> @DistrictHealthUg</strong>
+                        <p class="mt-2">🚨 Health Alert: Free malaria screening at Kamuli Central Hospital tomorrow from 8am-4pm. Bring your family! #CommunityHealth</p>
+                        <small class="text-muted">2 hours ago</small>
+                    </div>
+                    <div class="tweet-item">
+                        <strong><i class="fab fa-twitter text-info"></i> @DistrictHealthUg</strong>
+                        <p class="mt-2">✅ Update: 500 mosquito nets distributed in Buyende district this week. Next distribution: Kaliro on Friday.</p>
+                        <small class="text-muted">Yesterday</small>
+                    </div>
+                    <div class="tweet-item">
+                        <strong><i class="fab fa-twitter text-info"></i> @DistrictHealthUg</strong>
+                        <p class="mt-2">📢 Volunteer opportunity: Community health workers needed. Training provided. Apply through our website!</p>
+                        <small class="text-muted">2 days ago</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <h4><i class="fab fa-facebook text-primary me-2"></i>Facebook Feed</h4>
+                <div id="facebookFeed" class="social-feed">
+                    <!-- Simulated Facebook Feed -->
+                    <div class="fb-post">
+                        <strong><i class="fab fa-facebook text-primary"></i> District Health Connect</strong>
+                        <p class="mt-2">🌟 Success story: Thanks to community reporting, we were able to respond to a cholera outbreak in Namutumba within 24 hours! 150 households received clean water and sanitation kits.</p>
+                        <div class="mt-2">
+                            <i class="far fa-thumbs-up"></i> 234 Likes
+                            <i class="far fa-comment ms-3"></i> 45 Comments
+                            <i class="fas fa-share ms-3"></i> 12 Shares
+                        </div>
+                        <small class="text-muted d-block mt-2">3 hours ago</small>
+                    </div>
+                    <div class="fb-post">
+                        <strong><i class="fab fa-facebook text-primary"></i> District Health Connect</strong>
+                        <p class="mt-2">📸 Photo update: Our mobile clinic serving remote communities in Luuka district today. 200+ patients received medical attention!</p>
+                        <img src="https://via.placeholder.com/400x200/4a90e2/ffffff?text=Mobile+Clinic+in+Action" class="img-fluid rounded mt-2" alt="Mobile clinic">
+                        <div class="mt-2">
+                            <i class="far fa-thumbs-up"></i> 567 Likes
+                            <i class="far fa-comment ms-3"></i> 89 Comments
+                            <i class="fas fa-share ms-3"></i> 34 Shares
+                        </div>
+                        <small class="text-muted d-block mt-2">1 day ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="alert alert-info mt-3">
+            <i class="fab fa-twitter me-2"></i><i class="fab fa-facebook me-2"></i>
+            Follow us on social media: <strong>@DistrictHealthUg</strong> (Twitter) and <strong>District Health Connect</strong> (Facebook) for real-time updates!
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5><i class="fas fa-hospital-user"></i> District Health Connect</h5>
+                <p>Empowering communities through health coordination and real-time reporting.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#report" class="text-white text-decoration-none">Report Issue</a></li>
+                    <li><a href="#resources" class="text-white text-decoration-none">View Resources</a></li>
+                    <li><a href="#social" class="text-white text-decoration-none">Social Updates</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contact</h5>
+                <p><i class="fas fa-phone"></i> +256 123 456 789<br>
+                <i class="fas fa-envelope"></i> health@districtconnect.ug<br>
+                <i class="fas fa-map-marker-alt"></i> Kamuli District, Uganda</p>
+            </div>
+        </div>
+        <hr class="bg-light">
+        <p class="text-center mb-0">&copy; 2024 District Health Connect | Scalable Solution for Community Health</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Form validation and submission
+    document.getElementById('healthReportForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Reset error messages
+        let isValid = true;
+        const errors = {
+            fullName: '',
+            contactNumber: '',
+            district: '',
+            issueType: '',
+            description: '',
+            affectedPeople: '',
+            urgency: ''
+        };
+        
+        // Get form values
+        const fullName = document.getElementById('fullName').value.trim();
+        const contactNumber = document.getElementById('contactNumber').value.trim();
+        const district = document.getElementById('district').value;
+        const issueType = document.getElementById('issueType').value;
+        const description = document.getElementById('description').value.trim();
+        const affectedPeople = document.getElementById('affectedPeople').value;
+        const urgency = document.getElementById('urgency').value;
+        
+        // Validate Full Name
+        if (fullName === '') {
+            errors.fullName = 'Please enter your full name';
+            isValid = false;
+        } else if (fullName.length < 3) {
+            errors.fullName = 'Name must be at least 3 characters';
+            isValid = false;
+        }
+        
+        // Validate Contact Number
+        const phoneRegex = /^[0-9+\-\s]{10,15}$/;
+        if (contactNumber === '') {
+            errors.contactNumber = 'Please enter your contact number';
+            isValid = false;
+        } else if (!phoneRegex.test(contactNumber)) {
+            errors.contactNumber = 'Please enter a valid phone number (10-15 digits)';
+            isValid = false;
+        }
+        
+        // Validate District
+        if (district === '') {
+            errors.district = 'Please select a district';
+            isValid = false;
+        }
+        
+        // Validate Issue Type
+        if (issueType === '') {
+            errors.issueType = 'Please select an issue type';
+            isValid = false;
+        }
+        
+        // Validate Description
+        if (description === '') {
+            errors.description = 'Please provide a description of the issue';
+            isValid = false;
+        } else if (description.length < 10) {
+            errors.description = 'Description must be at least 10 characters';
+            isValid = false;
+        }
+        
+        // Validate Affected People
+        if (affectedPeople === '') {
+            errors.affectedPeople = 'Please enter the number of affected people';
+            isValid = false;
+        } else if (affectedPeople < 1 || affectedPeople > 10000) {
+            errors.affectedPeople = 'Number must be between 1 and 10,000';
+            isValid = false;
+        }
+        
+        // Validate Urgency
+        if (urgency === '') {
+            errors.urgency = 'Please select urgency level';
+            isValid = false;
+        }
+        
+        // Display error messages
+        document.getElementById('nameError').textContent = errors.fullName;
+        document.getElementById('contactError').textContent = errors.contactNumber;
+        document.getElementById('districtError').textContent = errors.district;
+        document.getElementById('issueTypeError').textContent = errors.issueType;
+        document.getElementById('descriptionError').textContent = errors.description;
+        document.getElementById('affectedError').textContent = errors.affectedPeople;
+        document.getElementById('urgencyError').textContent = errors.urgency;
+        
+        // If form is valid, show success message and store data
+        if (isValid) {
+            // Store report data in localStorage for scalability
+            const reportData = {
+                id: Date.now(),
+                fullName: fullName,
+                contactNumber: contactNumber,
+                district: district,
+                issueType: issueType,
+                description: description,
+                affectedPeople: affectedPeople,
+                urgency: urgency,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Get existing reports or initialize empty array
+            let reports = JSON.parse(localStorage.getItem('communityReports') || '[]');
+            reports.push(reportData);
+            localStorage.setItem('communityReports', JSON.stringify(reports));
+            
+            // Show success message
+            const successDiv = document.getElementById('formSuccess');
+            successDiv.style.display = 'block';
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successDiv.style.display = 'none';
+            }, 5000);
+            
+            // Scroll to success message
+            successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            console.log('Report saved:', reportData);
+            console.log('Total reports stored:', reports.length);
+        }
+    });
+    
+    // Real-time validation for contact number
+    document.getElementById('contactNumber').addEventListener('input', function(e) {
+        const phoneRegex = /^[0-9+\-\s]{10,15}$/;
+        if (!phoneRegex.test(this.value) && this.value !== '') {
+            document.getElementById('contactError').textContent = 'Please enter a valid phone number';
+        } else {
+            document.getElementById('contactError').textContent = '';
+        }
+    });
+    
+    // Real-time validation for name
+    document.getElementById('fullName').addEventListener('input', function(e) {
+        if (this.value.length < 3 && this.value !== '') {
+            document.getElementById('nameError').textContent = 'Name must be at least 3 characters';
+        } else {
+            document.getElementById('nameError').textContent = '';
+        }
+    });
+    
+    // Simulate API calls for social media (demonstrating scalability)
+    function refreshSocialFeeds() {
+        console.log('Refreshing social media feeds - API integration ready');
+        console.log('Twitter API Endpoint: https://api.twitter.com/2/users/1234567890/tweets');
+        console.log('Facebook API Endpoint: https://graph.facebook.com/v18.0/me/feed');
+        
+        // In production, you would replace with actual API calls
+        // fetch('https://api.twitter.com/2/tweets?ids=...')
+        // fetch('https://graph.facebook.com/me/feed?access_token=...')
+    }
+    
+    // Auto-refresh feeds every 60 seconds (scalability feature)
+    setInterval(refreshSocialFeeds, 60000);
+    
+    // Display stored reports count (demonstrating data persistence)
+    window.addEventListener('load', function() {
+        const reports = JSON.parse(localStorage.getItem('communityReports') || '[]');
+        console.log(`System ready. ${reports.length} reports stored locally.`);
+        
+        // Update stats dynamically (scalability)
+        const resolvedStats = document.querySelector('.stat-card:nth-child(3) h3');
+        if (resolvedStats && reports.length > 0) {
+            // Simulate resolved issues based on reports
+            const resolvedCount = Math.min(reports.length * 2, 48);
+            resolvedStats.textContent = resolvedCount;
+        }
+    });
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
